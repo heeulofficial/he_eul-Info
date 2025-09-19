@@ -1,0 +1,347 @@
+/* Core theme variables */
+:root{
+  --bg-dark:#000;
+  --card-bg:rgba(0,0,0,.58);
+  --text:#fff;
+  --sub:#cfcfcf;
+  --line:rgba(255,255,255,.16);
+  --btn:#111;
+  --btn-hover:#1b1b1b;
+  --accent:#0A192F;
+  --w:88%;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Pretendard',system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,sans-serif;
+  color:var(--text); background:var(--bg-dark); overflow-x:hidden;
+}
+
+/* Background image */
+.background{
+  position:fixed; inset:0;
+  background:url("img/bg.jpg") center/cover no-repeat;
+  filter:brightness(.28) blur(2px);
+  z-index:-1;
+}
+
+/* Card wrapper */
+.card{
+  max-width:520px; margin:5vh auto; padding:40px 30px;
+  background:var(--card-bg); border-radius:18px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 10px 36px rgba(0,0,0,.45);
+}
+
+.divider{
+  border:0; height:1px; background:var(--line); margin:22px auto; width:92%;
+}
+
+/* Hero */
+.hero{text-align:center}
+.hero h1{font-size:48px; font-weight:800; margin:0 0 6px}
+.hero .subtitle{font-size:16px; letter-spacing:.3px; color:var(--sub); margin:0}
+
+/* Social icons (white) */
+.social-icons{
+  display:flex; justify-content:center; gap:20px; padding:6px 0;
+}
+.social-icons img{
+  width:28px; height:28px; object-fit:contain;
+  filter:invert(1) brightness(2); transition:transform .2s ease;
+}
+.social-icons a:hover img{ transform:translateY(-1px) }
+
+/* Section titles */
+.releases h2, .streaming h2{
+  text-align:center; margin:0 0 14px; font-size:18px; color:var(--sub)
+}
+
+/* Releases list (bottom-to-top visual order) */
+.releases{ display:flex; flex-direction:column-reverse; }
+
+.track{
+  width:var(--w); margin:10px auto; padding:12px 14px;
+  display:flex; align-items:center; gap:14px;
+  background:var(--btn); border:1px solid transparent;
+  border-radius:14px; cursor:pointer;
+  transition:background .2s, transform .12s, box-shadow .2s, border-color .2s;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
+.track:hover{
+  background:var(--btn-hover); transform:translateY(-1px);
+  border-color:rgba(10,25,47,.35);
+  box-shadow:0 10px 32px rgba(10,25,47,.35);
+}
+.cover{ width:60px; height:60px; border-radius:12px; object-fit:cover }
+.title{ flex:1; text-align:center; color:#fff; font-weight:600; font-size:16px }
+
+/* Streaming site buttons */
+.btn-col{ display:flex; flex-direction:column; gap:10px }
+.btn{
+  width:var(--w); margin:0 auto; padding:14px;
+  text-decoration:none; color:#fff; text-align:center; font-weight:600; font-size:15px;
+  background:var(--btn); border:1px solid transparent; border-radius:14px;
+  transition:background .2s, transform .12s, box-shadow .2s, border-color .2s;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
+.btn:hover{
+  background:var(--btn-hover); transform:translateY(-1px);
+  border-color:rgba(10,25,47,.35);
+  box-shadow:0 10px 32px rgba(10,25,47,.35);
+}
+
+/* Modal player */
+.modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.75); z-index:20; }
+.modal-content{
+  background:#000; padding:18px; border-radius:14px; width:min(860px,92vw);
+  animation:pop .26s ease; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.6);
+  position:relative;
+}
+.player-wrap{ position:relative; padding-top:56.25% }
+#yt{ position:absolute; inset:0; width:100%; height:100% }
+.close{
+  position:absolute; top:8px; right:12px; border:0; background:transparent;
+  color:#fff; font-size:26px; cursor:pointer;
+}
+.open-yt{ display:inline-block; margin-top:10px; color:#fff; opacity:.85; text-decoration:underline }
+
+@keyframes pop{ from{ transform:scale(.96); opacity:0 } to{ transform:scale(1); opacity:1 } }
+
+@media (max-width:480px){
+  .card{ padding:28px 18px }
+  .hero h1{ font-size:40px }
+  .cover{ width:56px; height:56px }
+  .track{ padding:12px }
+}
+
+.section-title { text-align: center; font-size: 20px; font-weight: 600; margin: 30px 0 15px; color: #fff; }
+
+
+/* Section Titles */
+.section-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 30px 0 10px;
+  color: #fff;
+}
+
+/* Divider below section titles */
+.divider {
+  margin: 0 auto 20px auto;
+  width: 60%;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+
+/* Section Titles refined */
+.section-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 30px 0 12px;
+  color: #fff;
+}
+
+/* Divider refined */
+.divider {
+  margin: 0 auto 20px auto;
+  width: 90%;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+
+/* Section Titles aligned with Streaming Site */
+.section-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 30px 0 12px;
+  color: #fff;
+}
+.divider {
+  margin: 0 auto 20px auto;
+  width: 90%;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+
+/* Section title spacing refined */
+.section-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 40px 0 14px; /* 위 간격 조금 넓힘 */
+  color: #fff;
+}
+
+.divider {
+  margin: 0 auto 24px auto; /* 제목-구분선-버튼 간격 보기 좋게 */
+  width: 90%;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Track item spacing */
+.track {
+  margin: 16px 0; /* 버튼 간격 일정하게 */
+}
+
+
+/* Hero section spacing refinement */
+.hero h1 {
+  margin-bottom: 6px;
+}
+
+.hero .subtitle {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.social-icons {
+  margin-top: 16px;
+  margin-bottom: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+
+/* Ensure track items and buttons are centered */
+.releases, .streaming {
+  text-align: center;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto;
+}
+
+.track img.cover {
+  max-width: 60px;
+  margin-right: 12px;
+  border-radius: 6px;
+}
+
+.track .title {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Buttons (Streaming Site, Social if reused) */
+.btn {
+  display: block;
+  width: 200px;
+  margin: 10px auto;
+  padding: 12px;
+  background: #222;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+
+/* ==== Spacing polish (non-destructive override) ==== */
+.releases .section-title, .streaming h2 {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 0 10px; /* tighter, elegant */
+  color: #fff;
+}
+
+.divider {
+  margin: 18px auto;            /* uniform, not too wide */
+  width: 92%;
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.16);
+}
+
+/* Release buttons spacing */
+.releases .track {
+  margin: 12px auto;             /* compact vertical rhythm */
+}
+
+/* Streaming site buttons spacing */
+.streaming .btn-col .btn {
+  margin: 8px auto;              /* reduce gap between buttons */
+}
+
+/* Ensure center alignment if any drift */
+.releases, .streaming { text-align: center; }
+.releases .track, .streaming .btn {
+  display: block;
+  width: var(--w, 88%);
+  max-width: 520px;
+}
+.releases .track .title { color:#fff; text-align:center; }
+
+
+/* === Layout refinements (non-destructive overrides) === */
+
+/* Track: cover at far left, title perfectly centered (both H & V) */
+.track{
+  position: relative;
+  padding-left: 88px;            /* cover(60) + gap(12) + left padding */
+  min-height: 76px;
+}
+.track .cover{
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.track .title{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: calc(100% - 24px);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* Streaming buttons: narrower width + tighter vertical spacing */
+.btn-col .btn{
+  width: 180px;     /* narrower */
+  margin: 6px auto; /* tighter gap */
+  padding: 12px;
+}
+
+/* Optional: make release buttons width consistent too (if needed) */
+.track{
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 480px){
+  .track{ padding-left: 80px; min-height: 68px; }
+  .track .cover{ width: 56px; height: 56px; left: 10px; border-radius: 9px; }
+  .btn-col .btn{ width: 170px; margin: 6px auto; padding: 11px; }
+}
